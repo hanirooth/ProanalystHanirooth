@@ -1,3 +1,8 @@
+import os
+
+# Disable OpenTelemetry telemetry to avoid Python 3.14 protobuf incompatibility
+os.environ["OTEL_SDK_DISABLED"] = "true"
+
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_community.vectorstores import Chroma
 
